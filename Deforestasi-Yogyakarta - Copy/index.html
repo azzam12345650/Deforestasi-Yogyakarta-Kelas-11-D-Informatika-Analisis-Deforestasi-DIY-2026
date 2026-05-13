@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deforestasi DIY 2021-2026 | Kelas 11 D Informatika</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  
+  <style>
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), 
+                  url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09') center/cover no-repeat fixed;
+      height: 100vh;
+      transition: opacity 1.2s ease;
+    }
+    .content {
+      display: none;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+    .content.show {
+      display: block;
+      opacity: 1;
+    }
+    .fade-out {
+      opacity: 0 !important;
+    }
+    .section {
+      transition: all 0.8s ease;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+  <!-- TAMPILAN PERTAMA -->
+  <section id="hero" class="hero flex items-center justify-center text-white text-center">
+    <div class="max-w-5xl mx-auto px-6">
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+        ANALISIS DEFORESTASI<br>
+        <span class="text-emerald-400">DAERAH ISTIMEWA YOGYAKARTA</span>
+      </h1>
+      <p class="text-2xl md:text-3xl mb-12">2021 — 2026 (Proyeksi hingga 2035)</p>
+      
+      <div class="mb-12">
+        <p class="text-xl mb-6">Disusun oleh :</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 text-lg md:text-xl max-w-lg mx-auto">
+          <p>• Azzam Awwaliban Jannati</p>
+          <p>• Alfaqiano Ridhan Putra</p>
+          <p>• M. Fharel Ayatullah</p>
+          <p>• Gasqian Putra Bangsa</p>
+        </div>
+      </div>
+
+      <p class="mb-16 text-sm tracking-widest">KELAS 11 D INFORMATIKA • 13 MEI 2026</p>
+
+      <button onclick="startTransition()" 
+              class="inline-flex items-center gap-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xl px-14 py-7 rounded-3xl shadow-2xl transition-all duration-300 hover:scale-105">
+        LIHAT LAPORAN LENGKAP
+        <i class="fas fa-arrow-down text-2xl"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- TAMPILAN LAPORAN (Muncul setelah transisi) -->
+  <div id="main-content" class="content">
+
+    <!-- Navbar -->
+    <nav class="bg-emerald-800 text-white sticky top-0 z-50 shadow-lg">
+      <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+        <h1 class="text-2xl font-bold">🌳 Deforestasi DIY</h1>
+        <div class="flex gap-8 text-lg">
+          <a href="#data" class="hover:text-emerald-300">Data</a>
+          <a href="#peta" class="hover:text-emerald-300">Peta</a>
+          <a href="#analisis" class="hover:text-emerald-300">Analisis</a>
+          <a href="#kesimpulan" class="hover:text-emerald-300">Kesimpulan</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- BAB I Pendahuluan -->
+    <section class="section py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-emerald-800 mb-12 text-center">BAB I - Pendahuluan</h2>
+        <div class="grid md:grid-cols-2 gap-12">
+          <div>
+            <h3 class="text-2xl font-semibold mb-5">Latar Belakang</h3>
+            <p class="text-gray-700 leading-relaxed text-lg">
+              Deforestasi merupakan penurunan luas tutupan hutan akibat aktivitas manusia dan faktor alam. 
+              Di Daerah Istimewa Yogyakarta, luas hutan hanya sekitar 19.000 ha (±6% dari luas wilayah). 
+              Berdasarkan Global Forest Watch, total tree cover loss periode 2021-2025 hanya sekitar 56 hektare.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-semibold mb-5">Tujuan Laporan</h3>
+            <ul class="list-disc pl-6 space-y-3 text-lg text-gray-700">
+              <li>Menganalisis tren deforestasi tahun 2021-2026</li>
+              <li>Mengidentifikasi faktor penyebab dan dampak per wilayah</li>
+              <li>Mengetahui upaya penanggulangan yang telah dilakukan</li>
+              <li>Memberikan rekomendasi dan proyeksi hingga 2035</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAB II Data -->
+    <section id="data" class="section py-20 bg-gray-100">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-emerald-800 mb-10 text-center">BAB II - Data Deforestasi</h2>
+        
+        <div class="mb-12 bg-white p-8 rounded-3xl shadow">
+          <canvas id="trendChart" height="140"></canvas>
+        </div>
+
+        <table class="w-full border-collapse border border-emerald-700 text-center">
+          <thead class="bg-emerald-800 text-white">
+            <tr>
+              <th class="border p-4">Tahun</th>
+              <th class="border p-4">Estimasi Deforestasi</th>
+              <th class="border p-4">Wilayah Utama</th>
+              <th class="border p-4">Penyebab Utama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="border p-4">2021</td><td class="border p-4">~20-30 ha</td><td class="border p-4">Gunungkidul</td><td class="border p-4">Pertanian & Tambang Kapur</td></tr>
+            <tr class="bg-emerald-50"><td class="border p-4">2022</td><td class="border p-4">~15-25 ha</td><td class="border p-4">Gunungkidul, Kulon Progo</td><td class="border p-4">Wisata & Infrastruktur</td></tr>
+            <tr><td class="border p-4">2023</td><td class="border p-4">~10-20 ha</td><td class="border p-4">Sleman, Bantul</td><td class="border p-4">Permukiman & Pendidikan</td></tr>
+            <tr class="bg-emerald-50"><td class="border p-4">2024</td><td class="border p-4">~8-15 ha</td><td class="border p-4">Gunungkidul</td><td class="border p-4">Reboisasi mulai efektif</td></tr>
+            <tr><td class="border p-4">2025</td><td class="border p-4">~5-12 ha</td><td class="border p-4">Berbagai wilayah</td><td class="border p-4">Pengawasan lebih baik</td></tr>
+            <tr class="bg-emerald-50"><td class="border p-4">2026</td><td class="border p-4">~5-10 ha</td><td class="border p-4">Rendah secara keseluruhan</td><td class="border p-4">Urbanisasi terkendali</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Peta -->
+    <section id="peta" class="section py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-emerald-800 mb-10 text-center">Peta Deforestasi DIY</h2>
+        <div id="map" class="h-[480px] rounded-3xl shadow-2xl"></div>
+      </div>
+    </section>
+
+    <!-- BAB III Analisis -->
+    <section id="analisis" class="section py-20 bg-gray-100">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl font-bold text-emerald-800 mb-12 text-center">BAB III - Analisis</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white p-8 rounded-3xl shadow">
+            <h3 class="text-xl font-semibold mb-4">Tren Deforestasi</h3>
+            <p class="text-emerald-600 font-bold text-3xl">Menurun Signifikan</p>
+            <p class="mt-4">Berkat program reboisasi dan pengawasan DLHK DIY yang lebih intensif.</p>
+          </div>
+          <div class="bg-white p-8 rounded-3xl shadow">
+            <h3 class="text-xl font-semibold mb-4">Dampak</h3>
+            <ul class="list-disc pl-5 space-y-2">
+              <li>Hilangnya habitat flora dan fauna</li>
+              <li>Peningkatan risiko banjir & tanah longsor</li>
+              <li>Penurunan cadangan air tanah</li>
+              <li>Peningkatan suhu udara</li>
+            </ul>
+          </div>
+          <div class="bg-white p-8 rounded-3xl shadow">
+            <h3 class="text-xl font-semibold mb-4">Upaya Penanggulangan</h3>
+            <ul class="list-disc pl-5 space-y-2">
+              <li>Reboisasi dan penghijauan rutin</li>
+              <li>Pengawasan menggunakan satelit</li>
+              <li>Pengembangan wisata ramah lingkungan</li>
+              <li>Edukasi masyarakat</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kesimpulan -->
+    <section id="kesimpulan" class="section py-24 bg-emerald-800 text-white text-center">
+      <div class="max-w-4xl mx-auto px-6">
+        <h2 class="text-5xl font-bold mb-8">Kesimpulan</h2>
+        <p class="text-2xl leading-relaxed">
+          Deforestasi di Daerah Istimewa Yogyakarta <strong>terkendali dan terus menurun</strong> dari tahun ke tahun. 
+          Gunungkidul tetap menjadi wilayah yang paling rentan, namun upaya pemerintah dan masyarakat sudah memberikan hasil positif.
+        </p>
+        <p class="mt-10 text-xl text-emerald-200">Mari jaga hutan Yogyakarta untuk generasi mendatang 🌱</p>
+      </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 text-center">
+      <p>Kelas 11 D Informatika • Tahun 2026</p>
+      <p class="text-sm mt-2">Sumber: Global Forest Watch, DLHK DIY, BPS</p>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    function startTransition() {
+      const hero = document.getElementById('hero');
+      const content = document.getElementById('main-content');
+
+      hero.classList.add('fade-out');
+
+      setTimeout(() => {
+        hero.style.display = 'none';
+        content.classList.add('show');
+        initChartAndMap();
+      }, 1000);
+    }
+
+    function initChartAndMap() {
+      // Chart
+      new Chart(document.getElementById('trendChart'), {
+        type: 'line',
+        data: {
+          labels: ['2021','2022','2023','2024','2025','2026'],
+          datasets: [{
+            label: 'Deforestasi (ha)',
+            data: [25,20,15,12,8,7],
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.2)',
+            tension: 0.4,
+            borderWidth: 5,
+            pointRadius: 6
+          }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false }}}
+      });
+
+      // Peta
+      const map = L.map('map').setView([-7.85, 110.35], 10);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+      L.marker([-8.0, 110.6]).addTo(map).bindPopup('<b>Gunungkidul</b><br>Wilayah paling rentan');
+      L.marker([-7.9, 110.2]).addTo(map).bindPopup('<b>Kulon Progo</b>');
+    }
+  </script>
+</body>
+</html>
